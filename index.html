@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Boxbench · Object detection evaluator</title>
+    <meta
+      name="description"
+      content="Inspect object detection errors on one frame. Tune confidence and overlap, identify duplicates and export a match report."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong><span>◩</span> Boxbench</strong>
+      <nav>
+        <a href="https://anhaj0.github.io/">Anhaj Uwaisulkarni</a
+        ><a href="https://github.com/Anhaj0/boxbench">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="row">
+        <div>
+          <small>VISION LAB &nbsp; / &nbsp; SINGLE CLASS</small>
+          <h1>Detection review</h1>
+        </div>
+        <button id="save">↓ &nbsp; Export report</button>
+      </div>
+      <section class="grid">
+        <div class="panel scene">
+          <div class="row">
+            <strong id="frame">Parcel line · synthetic</strong
+            ><label
+              ><input type="checkbox" id="labels" checked /> Ground truth</label
+            >
+          </div>
+          <svg
+            id="view"
+            viewBox="0 0 800 400"
+            role="img"
+            aria-label="Frame with matched, incorrect and missed object boxes"
+          ></svg>
+          <div class="legend">
+            <span>■ Matched</span><span>■ False positive</span
+            ><span>■ Missed</span>
+          </div>
+        </div>
+        <div class="panel settings">
+          <div class="row">
+            <strong>Thresholds</strong
+            ><button class="link" id="reset">Reset</button>
+          </div>
+          <label for="confidence"
+            >Minimum confidence <output id="score"></output></label
+          ><input type="range" min="0" max="100" value="50" id="confidence" />
+          <label for="overlap">Minimum IoU <output id="cutoff"></output></label
+          ><input type="range" min="1" max="100" value="50" id="overlap" />
+          <p>
+            IoU measures the overlap between two boxes divided by their combined
+            area.
+          </p>
+          <div id="stats" aria-live="polite"></div>
+          <div id="counts"></div>
+        </div>
+      </section>
+      <div class="panel table">
+        <div class="row">
+          <strong>Prediction log</strong><span id="summary"></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Score</th>
+              <th>Label</th>
+              <th>IoU</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="trace"></tbody>
+        </table>
+        <p id="missing"></p>
+      </div>
+      <details class="panel">
+        <summary>Edit frame data</summary>
+        <p>
+          Use pixel coordinates [x, y, width, height] on an 800 × 400 frame.
+          Append a confidence score to each prediction. Up to 200 entries per
+          list. Processing stays in your browser.
+        </p>
+        <textarea
+          id="data"
+          aria-label="Frame JSON"
+          spellcheck="false"
+          rows="12"
+        ></textarea>
+        <p role="alert" id="error"></p>
+        <button id="apply">Evaluate JSON</button>
+        <button class="link" id="sample">Restore example</button>
+      </details>
+      <footer>
+        Boxbench &nbsp; / &nbsp; Evaluation of supplied detections only. No
+        model runs here.
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "boxbench",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
